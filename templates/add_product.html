@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Add Product · Smart Campaign Studio{% endblock %}
+{% block content %}
+<section class="form-page">
+  <a class="back-link" href="{{ url_for('home') }}">← Back to catalogue</a>
+  <div class="form-heading"><span class="eyebrow">PRODUCT WORKSPACE</span><h1>Add a product</h1><p>Add a product to your catalogue and use it to create an AI advertising campaign.</p></div>
+  <form class="product-form" method="post" enctype="multipart/form-data">
+    <label>Product name<input name="title" required maxlength="300" placeholder="e.g. Ameer Oud Perfume"></label>
+    <label>Product description<textarea name="description" rows="4" placeholder="Describe the product and its key benefits"></textarea></label>
+    <div class="form-two">
+      <label>Category<input name="category" placeholder="e.g. Fragrance"></label>
+      <label>Brand<input name="brand" placeholder="Brand name"></label>
+    </div>
+    <div class="form-two">
+      <label>Price<input name="price" placeholder="e.g. ₦25,000"></label>
+      <label>Product image<input type="file" name="image" accept="image/*"></label>
+    </div>
+    <button class="btn btn-primary" type="submit">Save product</button>
+  </form>
+</section>
+{% endblock %}

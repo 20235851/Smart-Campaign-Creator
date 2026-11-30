@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Create a Campaign · Smart Campaign Studio{% endblock %}
+{% block content %}
+<div class="form-page">
+  <a class="back-link" href="{{ url_for('home') }}">← Back to product catalogue</a>
+  <div class="form-heading">
+    <span class="eyebrow">CAMPAIGN CREATOR</span>
+    <h1>Create your product campaign</h1>
+    <p>First select the product you want to advertise. Then choose a campaign style and press the button to run the five-agent workflow and generate your video.</p>
+  </div>
+  {% if products %}
+  <form class="product-form" method="post" action="{{ url_for('create_campaign') }}">
+    <label for="product_id">1. Select a product <span class="required-mark">*</span>
+      <select id="product_id" name="product_id" required>
+        <option value="">Choose a product from your catalogue…</option>
+        {% for product in products %}
+        <option value="{{ product.id }}" {% if selected_product_id == product.id %}selected{% endif %}>{{ product.title }}{% if product.brand %} — {{ product.brand }}{% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label for="name">2. Campaign name
+      <input id="name" name="name" type="text" placeholder="e.g. Summer product launch (optional)">
+    </label>
+    <label for="style">3. Choose campaign style
+      <select id="style" name="style" required>
+        <option value="Product Showcase">Product Showcase — elegant product spotlight</option>
+        <option value="Promotional / Discount">Promotional — bold offer-style layout (no invented discounts)</option>
+        <option value="Cinematic">Cinematic — dramatic colours and storytelling</option>
+        <option value="Minimalist">Minimalist — clean space and simple typography</option>
+        <option value="Social Reel">Social Reel — bright, punchy, energetic design</option>
+      </select>
+    </label>
+    <div class="campaign-submit-note">The AI agents will create the strategy, advertising script, caption, visual design and vertical MP4 video.</div>
+    <button class="btn btn-primary campaign-submit" type="submit">✦ Create campaign &amp; generate video</button>
+  </form>
+  {% else %}
+  <div class="empty-state"><h3>No products available yet</h3><p>Import the product catalogue or add a product before creating a campaign.</p><a class="btn btn-primary" href="{{ url_for('add_product') }}">＋ Add product</a></div>
+  {% endif %}
+</div>
+{% endblock %}

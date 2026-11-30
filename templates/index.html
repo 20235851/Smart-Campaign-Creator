@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">AI-POWERED CREATIVE WORKFLOW</span><h1>Turn product data into <em>campaigns that move.</em></h1><p>Choose a product from the imported catalogue. Five specialised AI agents collaborate to plan, write, design and produce your campaign.</p>
+  <div class="hero-tags"><span>✦ Multi-agent AI</span><span>▣ Vertical video</span><span>◉ Dataset-powered</span></div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ url_for('add_product') }}">＋ Add product</a>
+    <a class="btn btn-dark" href="{{ url_for('campaign_setup') }}">Create campaign ↗</a>
+  </div></div>
+  <div class="hero-orbit"><div class="orbit-card"><span>CAMPAIGN ENGINE</span><strong>01—05</strong><small>AGENTS READY</small><div class="orbit-dots"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+</section>
+<div class="catalogue-toolbar">
+  <div><span class="eyebrow">DATASET-POWERED DISCOVERY</span><p>Browse products imported from the product catalogue dataset.</p></div>
+  <form action="{{ url_for('import_dataset') }}" method="post"><button class="btn btn-outline">↻ Refresh product catalogue</button></form>
+</div>
+<div class="section-heading" id="catalogue"><div><span class="eyebrow">DISCOVER</span><h2>Product catalogue</h2><p>Choose a product, configure your campaign, then generate its advertising content and video.</p></div><span class="count-pill">{{ products|length }} shown</span></div>
+<form class="filters" method="get" action="/">
+  <input name="q" value="{{ query }}" placeholder="Search products, brands or descriptions…">
+  <select name="category"><option value="">All categories</option>{% for cat in categories %}<option value="{{ cat }}" {% if selected_category==cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select>
+  <button class="btn btn-dark">Search</button>
+</form>
+<div class="product-grid">
+{% for p in products %}
+<article class="product-card">
+  <div class="product-image">{% if p.image %}<img src="{{ p.image if p.image.startswith('http') else url_for('uploads',name=p.image) }}" alt="{{ p.title }}" loading="lazy">{% else %}<div class="image-placeholder">PRODUCT<br>IMAGE</div>{% endif %}<span class="source-tag">CATALOGUE PRODUCT</span></div>
+  <div class="product-info"><div class="product-category">{{ p.category or 'Product' }}{% if p.brand %} · {{ p.brand }}{% endif %}</div><h3>{{ p.title }}</h3><p>{{ (p.description or 'Catalogue product')|striptags|truncate(100) }}</p><div class="product-bottom"><b>{{ p.price or 'Price not listed' }}</b><a class="btn btn-small" href="{{ url_for('campaign_setup', product_id=p.id) }}">Select product · Create campaign ↗</a></div></div>
+</article>
+{% else %}<div class="empty-state"><h3>Your catalogue is waiting</h3><p>Import the product dataset or add a product to begin creating campaigns.</p></div>{% endfor %}
+</div>
+<section class="agent-strip"><div class="section-heading"><div><span class="eyebrow">COLLABORATIVE INTELLIGENCE</span><h2>Five agents. One campaign.</h2></div></div><div class="agent-mini-grid"><div><b>01</b><strong>Strategist</strong><small>Audience & direction</small></div><div><b>02</b><strong>Writer</strong><small>Script & captions</small></div><div><b>03</b><strong>Designer</strong><small>Visual identity</small></div><div><b>04</b><strong>Producer</strong><small>Video creation</small></div><div><b>05</b><strong>Quality Control</strong><small>Final review</small></div></div></section>
+<section class="history"><div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Recent campaigns</h2></div></div>{% for c in campaigns %}<a class="history-row" href="{{ url_for('detail',cid=c.id) }}"><span class="history-icon">▶</span><span><b>{{ c.name }}</b><small>{{ c.product.title }} · {{ c.style }}</small></span><span class="history-arrow">↗</span></a>{% else %}<p class="muted">Campaigns you create will appear here.</p>{% endfor %}</section>
+{% endblock %}

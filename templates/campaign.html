@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<a class="back-link" href="/">← Back to workspace</a>
+<div class="campaign-heading"><div><span class="eyebrow">CAMPAIGN DRAFT #{{ c.id }}</span><h1>{{ c.name }}</h1><p>{{ c.product.title }} <span>·</span> {{ c.style }} <span>·</span> {{ c.created.strftime('%d %b %Y') }}</p></div><span class="status-pill">● Draft ready</span></div>
+<div class="campaign-layout">
+  <section class="preview-panel"><div class="panel-top"><div><span class="eyebrow">VIDEO PREVIEW</span><h2>Your creative</h2></div><span class="format-pill">9:16 · MP4</span></div>
+  {% if c.video %}<div class="video-stage">
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" src="{{ url_for('videos',name=c.video) }}"></video>
+    </div>
+  </div><a class="btn btn-primary download-btn" href="{{ url_for('videos',name=c.video) }}" download>↓ Download campaign video</a>{% else %}<div class="video-error">Video not generated. Check that FFmpeg is installed and available on PATH, then create the campaign again.</div>{% endif %}
+  <div class="agent-progress"><span>PRODUCTION TEAM</span><span>5 agents collaborated</span></div>
+  <div class="agent-list">
+    {% for agent,detail in agent_steps %}
+    <div><i>{{ loop.index }}</i><span><b>{{ agent }}</b><small>{{ detail }}</small></span><em>Complete</em></div>
+    {% endfor %}
+  </div>
+  <p class="fine-print">Agent status reflects the local campaign workflow. Live social publishing and platform analytics are not connected yet.</p>
+  </section>
+  <aside class="campaign-side">
+    <section class="detail-card"><span class="eyebrow">CAMPAIGN COPY</span><h2>Advertising script</h2><p class="copy-text">{{ c.script }}</p><hr><h2>Social caption</h2><p class="copy-text">{{ c.caption }}</p></section>
+    <section class="detail-card product-summary"><span class="eyebrow">SOURCE PRODUCT</span><h2>{{ c.product.title }}</h2><p>{{ c.product.category }}{% if c.product.brand %} · {{ c.product.brand }}{% endif %}</p><small>Source: {{ c.product.dataset_source }}</small></section>
+  </aside>
+</div>
+{% endblock %}

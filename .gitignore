@@ -1,0 +1,30 @@
+﻿# Python environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local database
+campaigns.db
+*.db-shm
+*.db-wal
+
+# User-uploaded files
+static/uploads/*
+!static/uploads/.gitkeep
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
